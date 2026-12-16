@@ -1,0 +1,13 @@
+package com.moviereview.dto.response;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+@Data
+@AllArgsConstructor
+
+public class UserVO {
+    private Long id;
+    private String username;
+    private String nickname;
+}

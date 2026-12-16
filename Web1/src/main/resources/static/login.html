@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 · 光影志</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a class="logo" href="index.html">光影志<span class="sub"> · 记录每一次观影</span></a>
+      <div class="nav-right" id="navRight"></div>
+    </div>
+  </nav>
+
+  <main class="auth-wrap">
+    <h2>欢迎回来</h2>
+    <p class="hint">登录后即可评分、发表影评与收录影片</p>
+
+    <div class="form-field">
+      <label>用户名</label>
+      <input id="loginUsername" type="text" maxlength="20" placeholder="输入用户名" autocomplete="username">
+      <div class="field-error" id="errUsername"></div>
+    </div>
+
+    <div class="form-field">
+      <label>密码</label>
+      <input id="loginPassword" type="password" maxlength="20" placeholder="输入密码" autocomplete="current-password">
+      <div class="field-error" id="errPassword"></div>
+    </div>
+
+    <button class="btn btn-primary auth-btn" id="btnLogin">登 录</button>
+
+    <div class="auth-switch">还没有账号？<a href="register.html">立即注册</a></div>
+
+    <div class="auth-switch" style="margin-top:8px; opacity:.75;">
+      演示账号：demo / 123456
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/stars.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/auth-form.js"></script>
+</body>
+</html>

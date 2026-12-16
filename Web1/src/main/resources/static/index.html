@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>光影志 · 影评与观影记录</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a class="logo" href="index.html">光影志<span class="sub"> · 记录每一次观影</span></a>
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="搜索片名 / 导演…" maxlength="50">
+        <button id="searchBtn" type="button">搜索</button>
+      </div>
+      <div class="nav-right" id="navRight"></div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <div class="page-head">
+      <h1 class="page-title">影片列表</h1>
+      <span class="page-sub" id="movieCount">共收录 0 部影片</span>
+      <button class="btn btn-gold" id="btnAddMovie" style="margin-left:auto; display:none;">＋ 添加影片</button>
+    </div>
+
+    <div class="movie-grid" id="movieGrid"></div>
+
+    <div class="empty" id="emptyTip" style="display:none;">
+      <div class="big">🎬</div>
+      <div id="emptyText">暂无影片</div>
+    </div>
+
+    <div class="pager" id="pager"></div>
+  </main>
+
+  <div class="modal-mask" id="addMovieModal">
+    <div class="modal">
+      <h3>添加影片</h3>
+      <div class="form-field">
+        <label>片名 *</label>
+        <input id="fTitle" type="text" maxlength="100" placeholder="例：教父">
+        <div class="field-error" id="errTitle"></div>
+      </div>
+      <div class="form-field">
+        <label>导演 *</label>
+        <input id="fDirector" type="text" maxlength="50" placeholder="例：弗朗西斯·福特·科波拉">
+        <div class="field-error" id="errDirector"></div>
+      </div>
+      <div class="form-field">
+        <label>上映年份 *</label>
+        <input id="fYear" type="number" min="1900" max="2100" placeholder="例：1972">
+        <div class="field-error" id="errYear"></div>
+      </div>
+      <div class="form-field">
+        <label>类型</label>
+        <input id="fGenre" type="text" maxlength="50" placeholder="例：剧情 / 犯罪">
+      </div>
+      <div class="form-field">
+        <label>剧情简介</label>
+        <textarea id="fSynopsis" style="width:100%; min-height:80px; resize:vertical;
+          padding:10px 14px; border:1px solid var(--border); border-radius:8px;
+          background:var(--bg); color:var(--text); font-family:inherit; font-size:14px;"
+          maxlength="1000" placeholder="一两句话介绍这部电影…"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label>我的评分（选填，打分后请附一句短评）</label>
+        <div class="star-picker" id="addMovieStarPicker"></div>
+      </div>
+      <div class="form-field">
+        <label>一句话短评（选填，填了评分则必填）</label>
+        <input id="fMyComment" type="text" maxlength="500"
+          placeholder="例：节奏扎实，值得一看">
+        <div class="field-error" id="errMyComment"></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="btnSaveMovie">保存</button>
+        <button class="btn btn-ghost" id="btnCancelMovie">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    光影志 · 软件卓越班全栈考核作品 · 原生 HTML / CSS / JavaScript 实现 · 数据访问层与后端 REST 接口逐一对齐
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/stars.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/list.js"></script>
+</body>
+</html>

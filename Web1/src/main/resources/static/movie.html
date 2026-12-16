@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>影片详情 · 光影志</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a class="logo" href="index.html">光影志<span class="sub"> · 记录每一次观影</span></a>
+      <div class="nav-right" id="navRight"></div>
+    </div>
+  </nav>
+
+  <main class="container" id="main">
+
+    <div class="detail-layout">
+      <div class="poster detail-poster p1" id="detailPoster">影</div>
+
+      <div>
+
+        <div class="detail-head">
+          <h1 class="detail-title" id="dTitle">加载中…</h1>
+          <div class="detail-meta" id="dMeta">—</div>
+        </div>
+
+        <div class="detail-stats">
+          <span class="big-score" id="dScore">0.0</span>
+          <div>
+            <div id="dStars"></div>
+            <div class="stat-text" id="dCount">0 人评分</div>
+          </div>
+          <div class="stat-text" style="margin-left:auto;">满分 10 分制</div>
+        </div>
+
+        <p class="detail-synopsis" id="dSynopsis">—</p>
+      </div>
+    </div>
+
+    <div class="review-form" id="reviewFormBox">
+      <h3>写下这次观影的评分与感受</h3>
+
+      <div id="reviewFormLoggedIn" style="display:none;">
+        <div class="star-picker" id="starPicker"></div>
+        <div style="height:12px;"></div>
+        <textarea id="reviewContent" maxlength="500"
+          placeholder="这部片子打几分？说说你的看法（最多 500 字）…"></textarea>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="btnSubmitReview">发表影评</button>
+          <span class="char-count"><span id="charNow">0</span> / 500</span>
+        </div>
+      </div>
+
+      <div id="reviewFormGuest">
+        <div style="color:var(--text-dim); padding: 6px 0 4px;">
+          登录后即可为影片评分并发表短评
+          <a href="login.html" class="btn btn-gold" style="margin-left: 12px;">去登录</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-head">
+      <h2 class="page-title" style="font-size:18px;">全部影评 <span class="page-sub" id="reviewTotal"></span></h2>
+    </div>
+    <div class="review-list" id="reviewList"></div>
+    <div class="empty" id="reviewEmpty" style="display:none;">
+      <div class="big">💭</div>
+      <div>还没有人写过影评，来坐第一把交椅吧</div>
+    </div>
+    <div class="pager" id="reviewPager"></div>
+  </main>
+
+  <footer class="footer">
+    光影志 · 软件卓越班全栈考核作品 · 原生 HTML / CSS / JavaScript 实现
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/stars.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>
